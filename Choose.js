@@ -108,11 +108,13 @@ function nextQuestion() {
   optionsEl.innerHTML = "";
 
   if (remainingGames.length <= 1) {
-    titleEl.textContent = remainingGames.length === 1 
-      ? `🎉 You should play: ${remainingGames[0].Game}!` 
-      : "No games match all those filters!";
-    return;
-  }
+  updatePawn(true);
+  titleEl.textContent = remainingGames.length === 1 
+    ? `🎉 You should play: ${remainingGames[0].Game}!` 
+    : "No games match all those filters!";
+  return;
+}
+
 
   // 1. Ask Player Count first
   if (!askedQuestions.has("PlayerCount")) {
@@ -171,6 +173,7 @@ function nextQuestion() {
   }
 
   if (!bestCol) {
+    updatePawn(true);
     titleEl.textContent = `Done! ${remainingGames.length} great options left (click the bar above to view them).`;
     return;
   }
@@ -200,6 +203,8 @@ function addSkipButton(colName) {
   btn.textContent = "No preference →";
   btn.onclick = () => {
     askedQuestions.add(colName);
+    stepCount++;
+    updatepawn(false);
     nextQuestion();
   };
   document.getElementById("options-container").appendChild(btn);
