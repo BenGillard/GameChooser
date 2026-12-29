@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board Game Picker</title>
+  <!-- Load PapaParse to read your CSV easily -->
+  <script src="https://cloudflare.com"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+      color: #222;
+    }
+    .counter-bar {
+      background: #f0f4f8;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .counter-bar:hover { background: #e2e8f0; }
+    #game-list {
+      display: none;
+      background: #fafafa;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+    }
+    #game-list ul { margin: 0; padding-left: 20px; }
+    .question-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button.choice-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button.choice-btn:hover { background: #1d4ed8; }
+    button.skip-btn {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .reset-btn {
+      margin-top: 20px;
+      background: none;
+      border: 1px solid #94a3b8;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎲 Game Night Picker</h1>
+
+  <!-- Clickable Counter -->
+  <div class="counter-bar" onclick="toggleGameList()">
+    <span id="counter-text">Loading games...</span>
+    <span id="toggle-arrow">▼ Show</span>
+  </div>
+
+  <!-- Hidden List of Remaining Games -->
+  <div id="game-list">
+    <ul id="game-names"></ul>
+  </div>
+
+  <!-- Dynamic Question Area -->
+  <div class="question-box" id="question-box">
+    <h2 id="question-title">Loading...</h2>
+    <div class="options" id="options-container"></div>
+  </div>
+
+  <button class="reset-btn" onclick="resetApp()">↺ Start Over</button>
+
+  <script src="Choose.js"></script>
+</body>
+</html>
