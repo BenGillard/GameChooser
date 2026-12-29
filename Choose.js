@@ -73,7 +73,7 @@ function updateCounter() {
   
   const ul = document.getElementById("game-names");
   ul.innerHTML = remainingGames
-    .map(g => `<li><strong>${g.Game}</strong> (${g.Player_min}–${g.Player_max}p, ${g.Time_min}–${g.Time_max}m)</li>`)
+    .map(g => `<li><strong>${g.Game}</strong></li>`)
     .join("");
 }
 
