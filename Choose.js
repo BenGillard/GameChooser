@@ -17,21 +17,36 @@ const questionPrompts = {
   Theme: "Pick a theme:"
 };
 
-// Updated to match GamesData.csv
-Papa.parse("GamesData.csv", {
-  download: true,
-  header: true,
-  dynamicTyping: true,
-  skipEmptyLines: true,
-  complete: function(results) {
-    allGames = results.data;
+// import the CSV data and parse it into an array of game objects
+fetch("GamesData.csv")
+  .then(response => {
+    if (!response.ok) throw new Error("Could not find GamesData.csv");
+    return response.text();
+  })
+  .then(csvText => {
+    const lines = csvText.trim().split(/\r?\n/);
+    const headers = lines[0].split(",");
+    
+    allGames = lines.slice(1).map(line => {
+      const values = line.split(",");
+      const gameObj = {};
+      headers.forEach((header, index) => {
+        const val = values[index]?.trim();
+        // Convert numeric columns to actual numbers
+        gameObj[header.trim()] = ["Player_min", "Player_max", "Time_min", "Time_max"].includes(header.trim())
+          ? Number(val)
+          : val;
+      });
+      return gameObj;
+    });
+
     resetApp();
-  },
-  error: function(err) {
-    document.getElementById("question-title").textContent = "Error loading GamesData.csv";
+  })
+  .catch(err => {
+    document.getElementById("question-title").textContent = "Error: " + err.message;
     console.error(err);
-  }
-});
+  });
+
 
 function resetApp() {
   remainingGames = [...allGames];
