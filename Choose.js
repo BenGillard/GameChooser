@@ -1,12 +1,14 @@
 let allGames = [];
 let remainingGames = [];
 let askedQuestions = new Set();
+let stepCount = 0;
+const totalSpaces = 8;
 
 const questionPrompts = {
   PlayerCount: "How many players are playing?",
   TimeLimit: "What is the maximum time you have (in minutes)?",
   Complexity: "How complex should the rules be?",
-  Components: "How many pieces/components do you want to set up?",
+  Components: "How busy do you want the set up to be?",
   Type: "What style of game are you in the mood for?",
   Competition: "Competitive or Cooperative?",
   Team: "Individual play or Teams?",
@@ -47,12 +49,35 @@ fetch("GamesData.csv")
     console.error(err);
   });
 
-
 function resetApp() {
   remainingGames = [...allGames];
   askedQuestions.clear();
+  stepCount = 0;
+  updatePawn(false);
   updateCounter();
   nextQuestion();
+}
+
+function updatePawn(isFinished = false) {
+  const pawn = document.getElementById("board-pawn");
+  const spaces = document.querySelectorAll(".board-space");
+  
+  // Jump straight to the final star space if a winner is reached
+  const currentIndex = isFinished 
+    ? totalSpaces - 1 
+    : Math.min(stepCount, totalSpaces - 2);
+
+  // Center the pawn over the active space
+  const percent = ((currentIndex + 0.5) / totalSpaces) * 100;
+  pawn.style.left = `${percent}%`;
+
+  spaces.forEach((space, idx) => {
+    if (idx <= currentIndex) {
+      space.classList.add("visited");
+    } else {
+      space.classList.remove("visited");
+    }
+  });
 }
 
 function toggleGameList() {
@@ -181,6 +206,8 @@ function addSkipButton(colName) {
 }
 
 function finishStep() {
+  stepCount++;
+  updatePawn(false);
   updateCounter();
   nextQuestion();
 }
