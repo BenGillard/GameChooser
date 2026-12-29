@@ -2,7 +2,6 @@ let allGames = [];
 let remainingGames = [];
 let askedQuestions = new Set();
 
-// Friendly labels for your CSV columns
 const questionPrompts = {
   PlayerCount: "How many players are playing?",
   TimeLimit: "What is the maximum time you have (in minutes)?",
@@ -14,19 +13,23 @@ const questionPrompts = {
   Deduction: "Include deduction / hidden-info mechanics?",
   Card: "Should it be a card-based game?",
   Board: "Should it use a game board?",
-  Symmetrical: "Should everyone be playing for the same objective?",
+  Symmetrical: "Should everyone start be targeting the same objective?",
   Theme: "Pick a theme:"
 };
 
-// Load the CSV on startup
+// Updated to match GamesData.csv
 Papa.parse("GamesData.csv", {
   download: true,
   header: true,
-  dynamicTyping: true, // Automatically converts numbers like Player_min to integers
+  dynamicTyping: true,
   skipEmptyLines: true,
   complete: function(results) {
     allGames = results.data;
     resetApp();
+  },
+  error: function(err) {
+    document.getElementById("question-title").textContent = "Error loading GamesData.csv";
+    console.error(err);
   }
 });
 
@@ -64,7 +67,6 @@ function nextQuestion() {
   const optionsEl = document.getElementById("options-container");
   optionsEl.innerHTML = "";
 
-  // Stop if we're down to 1 or 0 games
   if (remainingGames.length <= 1) {
     titleEl.textContent = remainingGames.length === 1 
       ? `🎉 You should play: ${remainingGames[0].Game}!` 
@@ -75,7 +77,7 @@ function nextQuestion() {
   // 1. Ask Player Count first
   if (!askedQuestions.has("PlayerCount")) {
     titleEl.textContent = questionPrompts.PlayerCount;
-    const validCounts =;
+    const validCounts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16];
     validCounts.forEach(num => {
       addButton(`${num} ${num === 1 ? 'Player' : 'Players'}`, () => {
         remainingGames = remainingGames.filter(g => g.Player_min <= num && g.Player_max >= num);
@@ -89,7 +91,7 @@ function nextQuestion() {
   // 2. Ask Time Limit second
   if (!askedQuestions.has("TimeLimit")) {
     titleEl.textContent = questionPrompts.TimeLimit;
-    const timeBuckets =;
+    const timeBuckets = [15, 30, 45, 60, 90, 120];
     timeBuckets.forEach(mins => {
       addButton(`Up to ${mins} mins`, () => {
         remainingGames = remainingGames.filter(g => g.Time_min <= mins);
@@ -111,17 +113,13 @@ function nextQuestion() {
   for (const col of candidateCols) {
     if (askedQuestions.has(col)) continue;
 
-    // Get unique non-NA values in remaining games
     const values = [...new Set(remainingGames.map(g => g[col]).filter(v => v && v !== "NA"))];
     
-    // Only ask if there are at least 2 distinct choices left (and not 25+ unique themes unless near the end)
     if (values.length > 1) {
-      // Score measures how evenly the column splits the remaining games (closer to 50/50 split = lower score)
       const idealGroupSize = remainingGames.length / values.length;
       const largestGroup = Math.max(...values.map(val => remainingGames.filter(g => g[col] === val).length));
       const score = Math.abs(largestGroup - idealGroupSize);
 
-      // Save Theme for later if there are still tons of unique themes
       if (col === "Theme" && values.length > 6 && remainingGames.length > 8) continue;
 
       if (score < bestScore) {
@@ -137,7 +135,6 @@ function nextQuestion() {
     return;
   }
 
-  // Render the dynamically chosen question
   titleEl.textContent = questionPrompts[bestCol] || `Filter by ${bestCol}:`;
   bestChoices.sort().forEach(choice => {
     addButton(choice, () => {
