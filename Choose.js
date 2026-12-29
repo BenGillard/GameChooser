@@ -19,7 +19,7 @@ const questionPrompts = {
 };
 
 // Load the CSV on startup
-Papa.parse("games.csv", {
+Papa.parse("GamesData.csv", {
   download: true,
   header: true,
   dynamicTyping: true, // Automatically converts numbers like Player_min to integers

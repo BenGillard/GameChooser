@@ -1,0 +1,50 @@
+﻿Game,Player_min,Player_max,Time_min,Time_max,Complexity,Components,Theme,Competition,Team,Deduction,Card,Board,Type,Symmetrical
+Timeline,2,6,10,20,Easy,Light,History,Competitive,Individual,No,Yes,No,Party,Yes
+Jaipur,2,2,15,30,Easy,Medium,Trading,Competitive,Individual,No,Yes,No,Party,Yes
+Long Shot,1,8,25,40,Medium,Busy,Sports,Competitive,Individual,No,No,Yes,Party,Yes
+Bristol 1350,4,9,25,45,Medium,Medium,History,Competitive,Individual,Yes,No,Yes,Party,Yes
+Magic Maze,1,8,15,25,Medium,Medium,Fantasy,Cooperative,NA,No,No,Yes,Party,Yes
+Star Realms,2,2,15,25,Medium,Light,Sci-Fi,Competitive,Individual,No,Yes,No,Strategy,Yes
+OK Play,2,4,5,15,Easy,Light,Abstract,Competitive,Individual,No,No,No,Party,Yes
+Evolution,2,6,55,75,Medium,Medium,Animals,Competitive,Individual,No,No,Yes,Strategy,Yes
+Splendor,2,4,30,45,Medium,Medium,Trading,Competitive,Individual,No,Yes,No,Party,Yes
+Century: Spice Road,2,5,25,50,Medium,Medium,Trading,Competitive,Individual,No,Yes,No,Party,Yes
+Dobble,2,8,5,15,Easy,Light,Animals,Competitive,Individual,No,Yes,No,Party,Yes
+Hanabi,2,5,20,35,Medium,Light,Fireworks,Cooperative,NA,Yes,Yes,No,Party,Yes
+Goat Lords,3,6,15,30,Medium,Light,Goats,Competitive,Individual,No,Yes,No,Party,Yes
+Coop,3,6,10,25,Medium,Light,Sci-Fi,Competitive,Individual,Yes,Yes,No,Party,Yes
+Duel: 7 Wonders,2,2,30,45,Medium,Medium,History,Competitive,Individual,No,Yes,Yes,Strategy,No
+Muffin Time,3,8,5,50,Easy,Light,Chaos,Competitive,Individual,No,Yes,No,Party,Yes
+Exploding Kittens,3,5,10,20,Easy,Light,Kittens,Competitive,Individual,No,Yes,No,Party,Yes
+Brain Fart,3,9,15,45,Easy,Light,Trivia,Competitive,Individual,No,No,No,Trivia,Yes
+Uno,3,8,15,30,Easy,Light,Abstract,Competitive,Individual,No,Yes,No,Party,Yes
+Catan,3,4,60,120,Medium,Medium,Trading,Competitive,Individual,No,No,Yes,Strategy,Yes
+Monopoly Deal,2,5,15,25,Easy,Light,Trading,Competitive,Individual,No,Yes,No,Party,Yes
+Red Lion,2,6,20,40,Easy,Light,Pubs,Competitive,Individual,No,Yes,No,Party,Yes
+Secret Hitler,6,10,40,60,Medium,Light,Politics,Competitive,Individual,Yes,No,Yes,Party,No
+Munchkin,3,6,60,120,Medium,Medium,Fantasy,Competitive,Individual,No,Yes,No,Narrative,Yes
+Codenames,4,8,15,25,Easy,Light,Spies,Competitive,Team,Yes,Yes,No,Party,Yes
+Bananagrams,2,6,10,20,Easy,Light,Abstract,Competitive,Individual,No,No,No,Party,Yes
+Pairs in Pears,2,4,15,30,Easy,Light,Abstract,Competitive,Individual,No,No,No,Party,Yes
+MicroMacro Crime City Showdown,1,4,15,45,Easy,Medium,Crime,Cooperative,NA,No,No,Yes,Narrative,Yes
+Throw Throw Burrito,3,6,10,20,Easy,Light,Burrito,Competitive,Individual,No,Yes,No,Party,Yes
+Speechless,4,16,60,90,Easy,Medium,Drawing,Competitive,Individual,No,Yes,Yes,Party,Yes
+Smart Ass,4,8,20,30,Easy,Medium,Donkeys,Competitive,Individual,No,Yes,Yes,Trivia,Yes
+Blokus,2,4,20,40,Easy,Medium,Abstract,Competitive,Individual,No,No,Yes,Party,Yes
+Carcassonne,2,5,30,45,Medium,Medium,History,Competitive,Individual,No,No,Yes,Party,Yes
+Mastermind,2,2,10,25,Medium,Medium,Abstract,Competitive,Individual,Yes,No,Yes,Party,Yes
+Hallertau,1,4,60,140,Intense,Heavy,History,Competitive,Individual,No,Yes,Yes,Strategy,Yes
+Cluedo,3,6,30,50,Easy,Medium,Crime,Competitive,Individual,Yes,Yes,Yes,Party,Yes
+Monopoly Bristol Edition,3,6,60,120,Medium,Medium,Trading,Competitive,Individual,No,No,Yes,Party,Yes
+Lord of the Rings Risk,3,4,90,120,Intense,Heavy,Hobbits,Competitive,Individual,No,No,Yes,Strategy,Yes
+Azul,2,4,30,50,Medium,Medium,Windows,Competitive,Individual,No,No,Yes,Strategy,Yes
+Villainous,2,4,45,120,Intense,Heavy,Disney,Competitive,Individual,No,No,Yes,Strategy,No
+Trivial Pursuit: 2000s Edition,3,6,30,50,Easy,Medium,Naughties,Competitive,Individual,No,Yes,Yes,Trivia,Yes
+Ticket to Ride,2,5,30,60,Medium,Medium,Trains,Competitive,Individual,No,No,Yes,Party,No
+Bad Company,2,6,20,40,Medium,Medium,Crime,Competitive,Individual,No,No,Yes,Party,Yes
+Root,3,4,60,120,Intense,Heavy,Animals,Competitive,Individual,No,Yes,Yes,Strategy,No
+Battleships,2,2,5,20,Easy,Medium,Boats,Competitive,Individual,Yes,No,Yes,Party,Yes
+Survive the Island,3,5,30,60,Medium,Medium,Sharks,Competitive,Individual,No,No,Yes,Party,Yes
+Balderdash,4,8,45,90,Easy,Medium,Lies,Competitive,Individual,Yes,Yes,Yes,Party,Yes
+Dice Hospital,1,4,45,90,Intense,Heavy,Hospital,Competitive,Individual,No,No,Yes,Strategy,Yes
+Scrabble,2,4,60,90,Easy,Medium,Abstract,Competitive,Individual,No,No,Yes,Party,Yes
