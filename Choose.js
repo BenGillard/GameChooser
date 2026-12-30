@@ -239,10 +239,10 @@ function addSkipButton(colName) {
   btn.className = "skip-btn";
   btn.textContent = "No preference →";
   btn.onclick = () => {
-    askedQuestions.add(colName);
     saveState();
+    askedQuestions.add(colName);
     stepCount++;
-    updatepawn(false);
+    updatePawn(false);
     nextQuestion();
   };
   document.getElementById("options-container").appendChild(btn);
