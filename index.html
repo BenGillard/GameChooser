@@ -184,9 +184,19 @@
       box-shadow: 0 1px 0 #bfa882;
     }
 
+    .bottom-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+    }
+    
+    .reset-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    }
+
     .reset-btn {
-      display: block;
-      margin: 22px auto 0;
       background: var(--card-cream);
       color: var(--wood-dark);
       border: 2px solid var(--wood-mid);
@@ -235,8 +245,11 @@
     <div class="options" id="options-container"></div>
   </div>
 
-  <button class="reset-btn" onclick="resetApp()">↺ Start Over</button>
-
+  <div class="bottom-controls">
+    <button class="reset-btn" id="undo-btn" onclick="undoStep()" disabled>← Undo</button>
+    <button class="reset-btn" onclick="resetApp()">↺ Start Over</button>
+  </div>
+  
   <script src="Choose.js"></script>
 </body>
 </html>

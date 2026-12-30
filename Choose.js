@@ -3,6 +3,7 @@ let remainingGames = [];
 let askedQuestions = new Set();
 let stepCount = 0;
 const totalSpaces = 8;
+let history = [];
 
 const questionPrompts = {
   PlayerCount: "How many players are playing?",
@@ -53,10 +54,43 @@ function resetApp() {
   remainingGames = [...allGames];
   askedQuestions.clear();
   stepCount = 0;
+  history = [];
+  updateUndoButton();
   updatePawn(false);
   updateCounter();
   nextQuestion();
 }
+
+function saveState() {
+  history.push({
+    remainingGames: [...remainingGames],
+    askedQuestions: new Set(askedQuestions),
+    stepCount: stepCount
+  });
+  updateUndoButton();
+}
+
+function undoStep() {
+  if (history.length === 0) return;
+
+  const previous = history.pop();
+  remainingGames = previous.remainingGames;
+  askedQuestions = previous.askedQuestions;
+  stepCount = previous.stepCount;
+
+  updateUndoButton();
+  updatePawn(false);
+  updateCounter();
+  nextQuestion();
+}
+
+function updateUndoButton() {
+  const undoBtn = document.getElementById("undo-btn");
+  if (undoBtn) {
+    undoBtn.disabled = history.length === 0;
+  }
+}
+
 
 function updatePawn(isFinished = false) {
   const pawn = document.getElementById("board-pawn");
@@ -122,6 +156,7 @@ function nextQuestion() {
     const validCounts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16];
     validCounts.forEach(num => {
       addButton(`${num} ${num === 1 ? 'Player' : 'Players'}`, () => {
+        saveState();
         remainingGames = remainingGames.filter(g => g.Player_min <= num && g.Player_max >= num);
         askedQuestions.add("PlayerCount");
         finishStep();
@@ -136,6 +171,7 @@ function nextQuestion() {
     const timeBuckets = [15, 30, 45, 60, 90, 120];
     timeBuckets.forEach(mins => {
       addButton(`Up to ${mins} mins`, () => {
+        saveState();
         remainingGames = remainingGames.filter(g => g.Time_min <= mins);
         askedQuestions.add("TimeLimit");
         finishStep();
@@ -181,6 +217,7 @@ function nextQuestion() {
   titleEl.textContent = questionPrompts[bestCol] || `Filter by ${bestCol}:`;
   bestChoices.sort().forEach(choice => {
     addButton(choice, () => {
+      saveState();
       remainingGames = remainingGames.filter(g => g[bestCol] === choice);
       askedQuestions.add(bestCol);
       finishStep();
@@ -203,6 +240,7 @@ function addSkipButton(colName) {
   btn.textContent = "No preference →";
   btn.onclick = () => {
     askedQuestions.add(colName);
+    saveState();
     stepCount++;
     updatepawn(false);
     nextQuestion();
